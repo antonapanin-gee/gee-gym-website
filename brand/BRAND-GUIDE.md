@@ -10,7 +10,7 @@ PROMPT-REEL-FEATURES.md). Anything the references do not settle is marked
 | Item | Value |
 |---|---|
 | Size | 1080 × 1920 px, 9:16, portrait only (never horizontal or square) |
-| Frame rate | 30 fps **[CONFIRM]** (match source if it is 30; iPhone .MOV is usually 30 or 60) |
+| Frame rate | 30 fps (60 fps iPhone source is conformed to 30) |
 | Length | 15–25 s, loopable ending where possible |
 | Safe zone, top | 0–250 px: no text (profile/name overlay) |
 | Safe zone, bottom | 1500–1920 px (bottom 420 px): no text (caption, buttons) |
@@ -19,7 +19,7 @@ PROMPT-REEL-FEATURES.md). Anything the references do not settle is marked
 | Horizontal source | Smart-crop to fill 9:16, subject centred. No black bars, no letterboxing, no blurred fill |
 
 Safe-zone numbers are standard Instagram Reels UI clearance, not measured from
-the references. **[CONFIRM]** against a real preview before posting.
+the references. Confirmed by owner 2026-12-07; still glance at the IG preview before posting.
 
 ## 2. Colour
 Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
@@ -33,7 +33,7 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 | `copper-light` | `#D69D6F` | Logo highlight end (98th percentile). Accent words on dark footage |
 | `text` | `#F6F1F7` | All display and secondary text |
 | `muted` | `#A49CAB` | Mono labels on dark plates |
-| `pink` → `violet` | `#FF2E93` → `#9B4DFF` | Website gradient. **[CONFIRM]**: the Reels brief says "copper-on-black elegance" and the kinetic reference leaves the palette open. Default: **not used in Reels** |
+| `pink` → `violet` | `#FF2E93` → `#9B4DFF` | Website gradient. **Not used in Reels** (owner confirmed copper-on-black) |
 
 - Flat colour only on type and UI elements. No gradients on text, no glassmorphism.
 - Channel-split / misregistration accent (copper vs `text`, 6 px offset) is allowed only on impact frames (≤ 2 frames at a hit).
@@ -42,8 +42,8 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 | Level | Font | Weight | Size @1080w | Tracking | Line height | Case |
 |---|---|---|---|---|---|---|
 | Display (scream lines, hook, features, price) | Unbounded | 800 | 120–180 px (2–3 words); min 96 px | −2% | 0.95 | UPPERCASE |
-| Secondary | Inter **[CONFIRM: kinetic ref asks for a "bold grotesque"; Inter is the site's body font]** | 700 | 48–64 px | 0 | 1.1 | Title or UPPER |
-| Mono labels (24/7, HALLANDALE BEACH, $ facts) | JetBrains Mono **[CONFIRM: no mono font is in the brand]** | 700 | 30–36 px | +12% | 1.0 | UPPERCASE |
+| Secondary | Inter | 700 | 48–64 px | 0 | 1.1 | Title or UPPER |
+| Mono labels (24/7, HALLANDALE BEACH, $ facts) | JetBrains Mono | 700 | 30–36 px | +12% | 1.0 | UPPERCASE |
 
 - Alignment: left-aligned at x=80 by default. Centred only for the hook and the end lockup.
 - Outline/shadow: none. For legibility put a `bg` plate behind the text at 85% opacity with 24 px padding, or darken the footage locally. No drop shadows, no strokes.
@@ -68,7 +68,7 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 | Item | Spec |
 |---|---|
 | File | `brand/references/GEE_GYM_LOGO.png` (604 × 480, transparent). The JPG is a colour reference only |
-| Where | End lockup only. No corner bug during the Reel **[CONFIRM]** |
+| Where | End lockup only. No corner bug during the Reel |
 | Background | `bg-deep`, or an abstract Veo clip dimmed to ≤ 42% so the logo reads on near-black |
 | Size | 60% of frame width = 648 px wide (aspect locked, 515 px tall) |
 | Position | Centred horizontally, centre at y=860 |
@@ -88,17 +88,17 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 - Loop: the last frame should cut cleanly back into the hook shot.
 
 ## 8. Footage grade
-- Keep it real and natural. Warm-neutral, slight contrast lift (+8%), saturation −5%, blacks pulled toward `#07060A`. **[CONFIRM]**: no graded footage reference has been provided.
+- Keep it real and natural. Warm-neutral, slight contrast lift (+8%), saturation −5%, blacks pulled toward `#07060A`.
 - No LUT looks, no heavy teal-orange, no beauty filters.
 
 ## 9. Audio
 | Item | Spec |
 |---|---|
-| Music | Energetic, clean electronic/house, 110–128 BPM **[CONFIRM: no music reference]**. Owner supplies a licensed track, or it is generated |
+| Music | Energetic, clean electronic/house, 110–128 BPM. Owner adds a licensed track; edits are cut to a 120 BPM grid with the downbeat at 0:00 |
 | Music level, no voice | −14 LUFS integrated, true peak ≤ −1 dBTP |
 | Music under voice | Ducked to −24 LUFS (about 10 dB under the voice) |
 | Voice | −16 LUFS |
-| Source audio | Gym ambience removed by default **[CONFIRM]** |
+| Source audio | Gym ambience removed |
 
 ## 10. Verbal identity
 - Voice: private, calm, premium, confident. Short statements of fact, 2–5 words. No shouting.
@@ -110,7 +110,7 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 ## 11. Do / Don't
 **Do:** real footage from inside the club; one idea per shot; beat-locked hits; copper accents on black; $119/MONTH as a fact; frame-check against references before delivery.
 
-**Don't:** invent facts or show a feature that isn't on screen; make medical promises; bash competitors; show people without consent; use AI-generated footage presented as the real gym **[CONFIRM]**; publish anything without owner approval.
+**Don't:** invent facts or show a feature that isn't on screen; make medical promises; bash competitors; show people without consent; use AI-generated footage presented as the real gym (AI clips only as abstract backgrounds, e.g. behind the end lockup); publish anything without owner approval.
 
 ## 12. Templates (`brand/templates/`)
 - `kinetic_type.py`: renders every pop-up and the end lockup to this guide (spring 0.6→1.08→1.0 over 9 frames, 1-frame letter stagger, copper mask-wipe exit, plates, safe-zone asserts).
@@ -119,14 +119,16 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 - Fonts: `brand/fonts/` (Unbounded 800, Inter 700; SIL OFL). Mono: JetBrains Mono Bold (system).
 - Delivery encode for Drive/IG: 2-pass H.264, 4.8 Mb/s, about 9 MB per 15 s.
 
-## [CONFIRM] list
-1. Palette: copper-on-black only, or the website's pink→violet too?
-2. Secondary font: Inter, or another bold grotesque?
-3. Mono label font (JetBrains Mono proposed).
-4. Frame rate: 30 fps?
-5. Safe-zone px: check in a real IG preview.
-6. Logo appears only in the end lockup (no corner bug)?
-7. Footage grade: no reference supplied.
-8. Music: genre/BPM, and who supplies the licensed track.
-9. Keep or remove the shoot's original audio.
-10. AI-generated shots (Veo) inside a Reel that shows the "real gym": allowed, and where?
+## Confirmed decisions (owner, 2026-12-07)
+1. Palette: copper-on-black only. Website pink→violet is not used in Reels.
+2. Secondary font: Inter 700.
+3. Mono label font: JetBrains Mono Bold.
+4. Frame rate: 30 fps.
+5. Safe zones as in §1.
+6. Logo only in the end lockup, no corner bug.
+7. Footage grade as in §8.
+8. Music: owner supplies a licensed track; edits cut to 120 BPM.
+9. Shoot audio removed.
+10. AI-generated (Veo) clips only as abstract backgrounds, never as gym footage.
+
+New gaps still get marked **[CONFIRM]** and asked about, never invented.
