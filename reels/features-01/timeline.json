@@ -1,0 +1,25 @@
+{
+  "title": "GEE GYM — features Reel 01",
+  "bpm": 120,
+  "duration": 15.0,
+  "shots": [
+    {"src": "IMG_6013.MOV", "in": 1.0, "dur": 2.0},
+    {"src": "IMG_6018.MOV", "in": 0.4, "dur": 2.0},
+    {"src": "IMG_6020.MOV", "in": 0.4, "dur": 1.5},
+    {"src": "IMG_6018.MOV", "in": 4.6, "dur": 2.0},
+    {"src": "IMG_6013.MOV", "in": 8.9, "dur": 1.5},
+    {"src": "IMG_6020.MOV", "in": 4.0, "dur": 2.0},
+    {"src": "IMG_6018.MOV", "in": 8.2, "dur": 2.0},
+    {"src": "veo_bg.mp4",   "in": 3.8, "dur": 2.0, "lockup_bg": true}
+  ],
+  "popups": [
+    {"lines": ["TRAIN", "IN", "PEACE."], "start": 0.0,  "end": 2.0,  "align": "center", "center_y": 760, "max_size": 180, "label": "MEMBERS-ONLY · 24/7", "impact": true},
+    {"lines": ["FREE", "WEIGHTS", "ZONE"], "start": 2.0,  "end": 4.0,  "anchor_y": 1440, "max_size": 150},
+    {"lines": ["PRO", "EQUIPMENT"],       "start": 4.0,  "end": 5.5,  "anchor_y": 1440, "max_size": 150},
+    {"lines": ["PREMIUM", "DESIGN"],      "start": 5.5,  "end": 7.5,  "anchor_y": 1440, "max_size": 150, "label": "HALLANDALE BEACH"},
+    {"lines": ["ALWAYS", "SPOTLESS"],     "start": 7.5,  "end": 9.0,  "anchor_y": 1440, "max_size": 150},
+    {"lines": ["WARM", "ATMOSPHERE"],     "start": 9.0,  "end": 11.0, "anchor_y": 1440, "max_size": 150},
+    {"lines": ["$119", "/MONTH"],         "start": 11.0, "end": 13.0, "align": "center", "center_y": 900, "max_size": 160, "label": "MONTH-TO-MONTH", "impact": true}
+  ],
+  "lockup": {"start": 13.0, "end": 15.0}
+}

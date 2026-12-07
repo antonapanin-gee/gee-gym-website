@@ -47,7 +47,8 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 
 - Alignment: left-aligned at x=80 by default. Centred only for the hook and the end lockup.
 - Outline/shadow: none. For legibility put a `bg` plate behind the text at 85% opacity with 24 px padding, or darken the footage locally. No drop shadows, no strokes.
-- Max 2 lines and 5 words per pop-up. Max 18 characters per display line.
+- Max 5 words per pop-up, stacked poster-style: one word per line, max 3 lines. Size = the largest that fits the 876 px text box (cap 150–180 px, floor 96 px), uniform within a stack.
+- Every text line, mono labels included, sits on its own flat `bg` plate (85%) so it reads over white walls and LED light.
 
 ## 4. Pop-up / flyout motion (from REFERENCE-kinetic-type.md)
 | Element | Spec |
@@ -68,6 +69,7 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 |---|---|
 | File | `brand/references/GEE_GYM_LOGO.png` (604 × 480, transparent). The JPG is a colour reference only |
 | Where | End lockup only. No corner bug during the Reel **[CONFIRM]** |
+| Background | `bg-deep`, or an abstract Veo clip dimmed to ≤ 42% so the logo reads on near-black |
 | Size | 60% of frame width = 648 px wide (aspect locked, 515 px tall) |
 | Position | Centred horizontally, centre at y=860 |
 | Opacity | 100% |
@@ -111,7 +113,11 @@ Logo copper sampled from `GEE_GYM_LOGO.png` (opaque pixels, by luminance).
 **Don't:** invent facts or show a feature that isn't on screen; make medical promises; bash competitors; show people without consent; use AI-generated footage presented as the real gym **[CONFIRM]**; publish anything without owner approval.
 
 ## 12. Templates (`brand/templates/`)
-Planned: `end-lockup.png` (1080×1920 still), plus a pop-up ASS/ffmpeg preset. They need the Unbounded and Inter font files, which are not installed here yet.
+- `kinetic_type.py`: renders every pop-up and the end lockup to this guide (spring 0.6→1.08→1.0 over 9 frames, 1-frame letter stagger, copper mask-wipe exit, plates, safe-zone asserts).
+- `reels/build_reel.py <timeline.json> <footage_dir> <out.mp4>`: cuts, punch-in, grade, overlay. 1080×1920, 30 fps, silent AAC track.
+- A Reel is defined by a `timeline.json` (see `reels/features-01/timeline.json`): shots (`src`, `in`, `dur`), popups (`lines`, `start`, `end`, `label`, `align`, `anchor_y`/`center_y`), lockup.
+- Fonts: `brand/fonts/` (Unbounded 800, Inter 700; SIL OFL). Mono: JetBrains Mono Bold (system).
+- Delivery encode for Drive/IG: 2-pass H.264, 4.8 Mb/s, about 9 MB per 15 s.
 
 ## [CONFIRM] list
 1. Palette: copper-on-black only, or the website's pink→violet too?
