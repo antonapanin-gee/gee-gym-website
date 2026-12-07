@@ -33,7 +33,7 @@ while :; do
   STATE=$(jq -r '.data.state' <<<"$R")
   echo "$(date +%T) state=$STATE"
   case "$STATE" in
-    success) URL=$(jq -r '.data.resultJson | fromjson | .resultUrls[0]' <<<"$R"); break;;
+    success) URL=$(jq -r '.data.resultJson | fromjson | (.resultUrls[0] // .data.result_urls[0] // .data.origin_urls[0])' <<<"$R"); break;;
     fail) echo "Failed: $(jq -c '{failCode:.data.failCode, failMsg:.data.failMsg}' <<<"$R")" >&2; exit 1;;
   esac
   sleep 15
