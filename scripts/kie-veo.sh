@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Render one Veo 3.1 video through kie.ai and print the result URL.
-# Usage: scripts/kie-veo.sh "<prompt>" [duration 4|6|8] [aspect 16:9|9:16] [tier veo3_fast|veo3_lite|veo3]
+# Usage: scripts/kie-veo.sh "<prompt>" [duration 4|6|8] [aspect 16:9|9:16] [tier veo3_fast|veo3_lite|veo3] [resolution 720p|1080p|4k]
 # Reads KIE_API_KEY from .env at the repo root. The key is never printed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -12,6 +12,7 @@ PROMPT="${1:?prompt required}"
 DURATION="${2:-8}"
 ASPECT="${3:-9:16}"
 TIER="${4:-veo3_fast}"
+RES="${5:-720p}"
 API=https://api.kie.ai
 AUTH="Authorization: Bearer ${KIE_API_KEY}"
 
@@ -20,8 +21,8 @@ case "$DURATION" in 4|6|8) ;; *) echo "Veo 3.1 on kie.ai supports 4, 6 or 8 s on
 credits() { curl -sS -H "$AUTH" "$API/api/v1/chat/credit" | jq -r '.data'; }
 BEFORE=$(credits); echo "Credits before: $BEFORE"
 
-BODY=$(jq -n --arg p "$PROMPT" --arg m "$TIER" --arg a "$ASPECT" --argjson d "$DURATION" \
-  '{model:"veo-3-1", input:{prompt:$p, model:$m, generation_type:"TEXT_2_VIDEO", aspect_ratio:$a, duration:$d}}')
+BODY=$(jq -n --arg p "$PROMPT" --arg m "$TIER" --arg a "$ASPECT" --argjson d "$DURATION" --arg r "$RES" \
+  '{model:"veo-3-1", input:{prompt:$p, model:$m, generation_type:"TEXT_2_VIDEO", aspect_ratio:$a, duration:$d, resolution:$r}}')
 RESP=$(curl -sS -X POST "$API/api/v1/jobs/createTask" -H "$AUTH" -H 'Content-Type: application/json' -d "$BODY")
 TASK=$(jq -r '.data.taskId // empty' <<<"$RESP")
 [ -n "$TASK" ] || { echo "Create failed: $RESP" >&2; exit 1; }
